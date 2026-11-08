@@ -1,0 +1,15 @@
+{
+  "domain": "rohde_mykiln",
+  "name": "ROHDE myKiln",
+  "codeowners": [
+    "@jvdmeij"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/jvdmeij/rohde_mykiln",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/jvdmeij/rohde_mykiln/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

@@ -1,0 +1,110 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ROHDE myKiln",
+        "description": "Log in with your ROHDE myKiln account (the same one as the app). The integration is read-only.",
+        "data": {
+          "email": "E-mail",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in again",
+        "description": "The password for {email} no longer works. Enter it again.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-mail or password is wrong.",
+      "cannot_connect": "Cannot reach mykiln.eu.",
+      "no_kilns": "No kilns found on this account.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This account is already set up.",
+      "reauth_successful": "Logged in again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "data": {
+          "scan_interval": "Poll interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperature"
+      },
+      "temperature_zone_2": {
+        "name": "Temperature zone 2"
+      },
+      "temperature_zone_3": {
+        "name": "Temperature zone 3"
+      },
+      "setpoint": {
+        "name": "Setpoint"
+      },
+      "state": {
+        "name": "Status",
+        "state": {
+          "idle": "Idle",
+          "delayed_start": "Delayed start",
+          "firing": "Firing",
+          "cooling": "Cooling",
+          "offline": "Offline"
+        },
+        "state_attributes": {
+          "status_text": {
+            "name": "Status text"
+          }
+        }
+      },
+      "program": {
+        "name": "Program"
+      },
+      "firing_progress": {
+        "name": "Firing progress"
+      },
+      "firing_duration": {
+        "name": "Firing duration"
+      },
+      "segment": {
+        "name": "Segment"
+      },
+      "phase": {
+        "name": "Phase"
+      },
+      "start_time_remaining": {
+        "name": "Time until start"
+      },
+      "last_firing_start": {
+        "name": "Last firing"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi signal"
+      }
+    },
+    "binary_sensor": {
+      "firing": {
+        "name": "Firing"
+      },
+      "cooling": {
+        "name": "Cooling"
+      },
+      "delayed_start": {
+        "name": "Delayed start"
+      },
+      "connected": {
+        "name": "Connected"
+      }
+    }
+  }
+}
