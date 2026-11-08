@@ -1,5 +1,9 @@
 # ROHDE myKiln for Home Assistant
 
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+[![Validate](https://github.com/jvdmeij/rohde_mykiln/actions/workflows/validate.yml/badge.svg)](https://github.com/jvdmeij/rohde_mykiln/actions/workflows/validate.yml)
+[![Release](https://img.shields.io/github/v/release/jvdmeij/rohde_mykiln)](https://github.com/jvdmeij/rohde_mykiln/releases)
+
 Unofficial Home Assistant integration for ROHDE kilns with a Wi-Fi controller
 (ST 310, ST 411, ST 630, ST 632) that are registered in the **ROHDE myKiln** app.
 
@@ -26,15 +30,23 @@ Entity names are translated (English and Dutch).
 
 ## Installation
 
-**HACS (custom repository)**
-1. HACS → ⋮ → *Custom repositories* → `https://github.com/jvdmeij/rohde_mykiln`, type *Integration*.
-2. Install **ROHDE myKiln** and restart Home Assistant.
+**HACS (recommended)**
+
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jvdmeij&repository=rohde_mykiln&category=integration)
+
+1. Click the button above, or in HACS go to ⋮ → *Custom repositories*, add
+   `https://github.com/jvdmeij/rohde_mykiln` with type *Integration*.
+2. Download **ROHDE myKiln** and restart Home Assistant.
 
 **Manual**
 Copy `custom_components/rohde_mykiln` to `config/custom_components/` and restart.
 
-Then go to *Settings → Devices & services → Add integration → ROHDE myKiln* and
-log in with the e-mail address and password of your myKiln account.
+Then add the integration and log in with the e-mail address and password of
+your myKiln account:
+
+[![Open your Home Assistant instance and start setting up ROHDE myKiln.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=rohde_mykiln)
+
+Or go to *Settings → Devices & services → Add integration → ROHDE myKiln*.
 
 The poll interval (default 30 s, minimum 15 s) can be changed under *Configure*.
 
