@@ -21,6 +21,11 @@ STATUS_FIRING = [dict(STATUS_COOLING[0], is_cooling=False, is_firing=True, tempe
 ENTRIES = {"success": True, "firing_id": 256006, "temperature_setpoint": [5.2, 850.4],
   "segment_number": [1, 2], "status": ["ramp_heating", "ramp_heating"],
   "program_segments": [{}, {}, {}]}
+# End of the program (seen 2026-12-13): the firing record is still open
+# (is_firing) while the kiln already cools (is_cooling); the curve says cooling.
+STATUS_FIRING_COOLING = [dict(STATUS_FIRING[0], is_cooling=True, temperature_1="1199°C",
+  kiln_status_summary="Actief", firing_status="Afkoelen", firing_percentage="100%")]
+ENTRIES_COOLING = dict(ENTRIES, status=["ramp_heating", "cooling"])
 LOGIN_HTML = """<form method="post" action=""><input type="hidden"
   name="csrfmiddlewaretoken" value="tok123"><input name="email"><input name="password" type="password"></form>"""
 OVERVIEW_HTML = '<a class="nav-link" id="kiln-tab-7126" data-toggle="tab"\n href="#kiln-7126"\n aria-controls="home">Ecotop60</a>'
@@ -40,6 +45,17 @@ def test_parse_firing_with_entries():
     api.apply_firing_entries(k, ENTRIES)
     assert k.state == "firing" and k.firing_progress == 63 and k.firing_id == 256006
     assert k.setpoint == 850.4 and k.segment == 2 and k.segment_count == 3 and k.phase == "ramp_heating"
+
+
+def test_cooling_wins_over_firing_at_end_of_program():
+    k = api.parse_kiln(STATUS_FIRING_COOLING[0])
+    api.apply_firing_entries(k, ENTRIES_COOLING)
+    assert k.state == "cooling" and k.is_firing and not k.is_heating
+    assert k.phase == "cooling" and k.firing_progress == 100
+
+
+def test_heating_while_firing():
+    assert api.parse_kiln(STATUS_FIRING[0]).is_heating
 
 
 def test_offline_wins():

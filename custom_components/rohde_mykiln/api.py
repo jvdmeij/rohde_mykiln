@@ -136,11 +136,19 @@ class KilnStatus:
             return "offline"
         if self.is_delayed_start:
             return "delayed_start"
-        if self.is_firing:
-            return "firing"
+        # At the end of a program myKiln reports is_firing and is_cooling
+        # together (the firing record stays open while the kiln cools), so
+        # cooling wins.
         if self.is_cooling:
             return "cooling"
+        if self.is_firing:
+            return "firing"
         return "idle"
+
+    @property
+    def is_heating(self) -> bool:
+        """Firing and not yet in the cooling part at the end of the program."""
+        return self.is_firing and not self.is_cooling
 
 
 def parse_kiln(raw: dict[str, Any], name: str | None = None, tz: tzinfo | None = None) -> KilnStatus:

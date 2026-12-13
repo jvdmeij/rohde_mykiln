@@ -32,7 +32,7 @@ BINARY_SENSORS: tuple[MyKilnBinaryDescription, ...] = (
         key="firing",
         translation_key="firing",
         device_class=BinarySensorDeviceClass.RUNNING,
-        value_fn=lambda k: k.is_firing,
+        value_fn=lambda k: k.is_heating,
     ),
     MyKilnBinaryDescription(
         key="cooling",

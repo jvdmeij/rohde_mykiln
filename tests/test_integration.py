@@ -6,7 +6,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.rohde_mykiln.const import DOMAIN
 from custom_components.rohde_mykiln import api as kiln_api
-from .test_api import STATUS_COOLING, STATUS_FIRING, ENTRIES
+from .test_api import STATUS_COOLING, STATUS_FIRING, STATUS_FIRING_COOLING, ENTRIES
 
 P = "custom_components.rohde_mykiln.api.MyKilnClient"
 
@@ -69,6 +69,16 @@ async def test_entities_firing(hass):
     assert hass.states.get("sensor.rohde_ecotop60_setpoint").state == "850.4"
     assert hass.states.get("sensor.rohde_ecotop60_firing_progress").state == "63.0"
     assert hass.states.get("sensor.rohde_ecotop60_segment").state == "2"
+    assert hass.states.get("sensor.rohde_ecotop60_program").state == "Glazuur 1220"
+
+
+async def test_entities_end_of_program(hass):
+    """Firing record still open while cooling: status cooling, live data stays."""
+    await setup(hass, STATUS_FIRING_COOLING)
+    assert hass.states.get("sensor.rohde_ecotop60_status").state == "cooling"
+    assert hass.states.get("binary_sensor.rohde_ecotop60_cooling").state == "on"
+    assert hass.states.get("binary_sensor.rohde_ecotop60_firing").state == "off"
+    assert hass.states.get("sensor.rohde_ecotop60_temperature").state == "1199.0"
     assert hass.states.get("sensor.rohde_ecotop60_program").state == "Glazuur 1220"
 
 
